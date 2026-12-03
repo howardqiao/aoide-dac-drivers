@@ -1,3 +1,25 @@
+Aoide DAC II on current Raspberry Pi OS
+=======================================
+
+For the Aoide DAC II only, there is an open-source (GPL-2.0) driver for current
+kernels:
+
+    https://github.com/spbkaizo/aiode-dac-ii-es9018k2m-dac
+
+It is built from publicly available ES9018K2M driver code, not from this
+repository's prebuilt modules. Tested on a Pi 4B with 64-bit Raspberry Pi OS
+(Trixie, kernel 6.18). CI builds it against kernels 6.1 to 6.18. Not tested on
+Volumio.
+
+    sudo curl -fsSL https://spbkaizo.github.io/aiode-dac-ii-es9018k2m-dac/key.asc -o /etc/apt/keyrings/es9018k2m.asc
+    echo "deb [signed-by=/etc/apt/keyrings/es9018k2m.asc] https://spbkaizo.github.io/aiode-dac-ii-es9018k2m-dac stable main" | sudo tee /etc/apt/sources.list.d/es9018k2m.list
+    sudo apt update && sudo apt install es9018k2m-dkms es9018k2m-tools
+
+Add dtparam=i2c_arm=on and dtoverlay=es9018k2m-dac to /boot/firmware/config.txt,
+then reboot. The volume starts at -64 dB.
+
+----------------------------------------------------------------------------
+
 AOIDE DAC DRIVERS FOR Raspberry PI
 
 AOIDE DAC Pro
